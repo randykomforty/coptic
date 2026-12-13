@@ -4,7 +4,7 @@ const xmlhttp = new XMLHttpRequest();
 let url = "";
 
 //url = "../../crum/scripts/crum_entries.json";
-url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRi58_OjFmoocU2cuHIV_4Vg0usWmEO_Gsz3cWfGGY2wnJo17y_88XV1aDBtClyoA/pub?gid=29611264&single=true&output=tsv";
+url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5izOhvkptlKH1ASaPzF0VszNfL7Zl8YvhAXcNqjDHIqNgb-uZ0S55j94MGsR-I3cS4BPnpqLp3dGc/pub?output=tsv";
 
 xmlhttp.onreadystatechange = function() {
 	if (this.readyState == 4 && this.status == 200) {
