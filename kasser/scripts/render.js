@@ -43,6 +43,13 @@ function addendumReplace(_, del, ins) {
 	return (del ? `<del>${del}</del>` : "") + (del && ins ? " " : "") + (ins ? `<ins>${ins}</ins>` : "");
 }
 
+// The Crum page that Kasser prints in the margin: `\295a `. The space is part of
+// the notation. A page in the middle of an entry also starts a new paragraph.
+function crumPageReplace(_, page, offset) {
+	const url = `http://remnqymi.com/crum/?mode=book&amp;query=${page}`;
+	return `${offset ? "</p><p>" : ""}<a class="crum-page" href="${url}" target="_blank">${page}</a>`;
+}
+
 // The order is load-bearing; it follows kasser.py.
 const substitutions = [
 	[/&/g, "&amp;"],
@@ -62,6 +69,9 @@ const substitutions = [
 	// A superscript outside a siglum.
 	[/\^([-–—\w\p{L}]+)/gu, "<sup>$1</sup>"],
 	[/\/\/(.*?)\/\/(.*?)\/\//g, addendumReplace],
+	// This must follow the addenda, which would otherwise match the slashes of
+	// the URLs.
+	[/\\(\d+[ab]) /g, crumPageReplace],
 ];
 
 export default function render(entry) {
