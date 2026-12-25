@@ -1,0 +1,16 @@
+/* Crum's pages stand in a margin to the left of Kasser's text. Every paragraph is
+ * indented, with or without a page, so that the text lines up. */
+:is(#dictionary, #rendered_view) p {
+	--crum-margin: 3.5em;
+	padding-left: var(--crum-margin);
+}
+
+.crum-page {
+	float: left;
+	margin-left: calc(-1 * var(--crum-margin));
+	text-decoration: none;
+}
+
+.crum-page:hover {
+	text-decoration: underline;
+}
