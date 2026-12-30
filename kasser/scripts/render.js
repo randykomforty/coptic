@@ -39,8 +39,25 @@ function languageReplace(_, g1) {
 	return `<span class="${lang}">${asterisk}${text}</span>`;
 }
 
-function addendumReplace(_, del, ins) {
-	return (del ? `<del>${del}</del>` : "") + (del && ins ? " " : "") + (ins ? `<ins>${ins}</ins>` : "");
+// Kasser's addenda are on two pages: p. 115 for the pages up to 35, and p. 116
+// for the rest.
+function addendaPage(page) {
+	return parseInt(page) <= 35 ? 115 : 116;
+}
+
+// A double dagger marks an addendum, and links to its page in the scan. The
+// page of the entry is unknown in the editor, where the mark is not a link.
+function addendumMark(page) {
+	if (!page) {
+		return "<sup>‡</sup>";
+	}
+	const addenda = addendaPage(page);
+	const url = `http://remnqymi.com/crum/?mode=ifao&amp;query=${addenda}`;
+	return `<sup><a class="addendum-mark" href="${url}" target="_blank" title="Addenda (${addenda})">‡</a></sup>`;
+}
+
+function addendumReplace(del, ins, page) {
+	return (del ? `<del>${del}</del>` : "") + (del && ins ? " " : "") + (ins ? `<ins>${ins}</ins>` : "") + addendumMark(page);
 }
 
 // The Crum page that Kasser prints in the margin: `\295a `. The space is part of
@@ -51,7 +68,7 @@ function crumPageReplace(_, page, offset) {
 }
 
 // The order is load-bearing; it follows kasser.py.
-const substitutions = [
+const substitutions = page => [
 	[/&/g, "&amp;"],
 	[/</g, "&lt;"],
 	[/>/g, "&gt;"],
@@ -68,14 +85,15 @@ const substitutions = [
 	[/\\\\?n/g, "</p><p>"],
 	// A superscript outside a siglum.
 	[/\^([-–—\w\p{L}]+)/gu, "<sup>$1</sup>"],
-	[/\/\/(.*?)\/\/(.*?)\/\//g, addendumReplace],
+	[/\/\/(.*?)\/\/(.*?)\/\//g, (_, del, ins) => addendumReplace(del, ins, page)],
 	// This must follow the addenda, which would otherwise match the slashes of
 	// the URLs.
 	[/\\(\d+[ab]) /g, crumPageReplace],
 ];
 
-export default function render(entry) {
-	for (const [regex, replacement] of substitutions) {
+// The page is that of the entry in Kasser's book, e.g. `32a`, if known.
+export default function render(entry, page) {
+	for (const [regex, replacement] of substitutions(page)) {
 		entry = entry.replace(regex, replacement);
 	}
 	return `<p>${entry}</p>`;
