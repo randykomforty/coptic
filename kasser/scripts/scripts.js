@@ -1,6 +1,7 @@
 // Renders the entries of one of Kasser's books from the Kasser sheet into
 // #dictionary. Each book has a tab of its own in the sheet, and the table names
-// its tab in a `data-gid` attribute.
+// its tab in a `data-gid` attribute, and the URL of the book's scan in a
+// `data-scan` attribute.
 import render from "./render.js";
 
 const dictionary = document.querySelector("#dictionary");
@@ -23,10 +24,14 @@ function parse(tsv) {
 		.map(cells => ({ kasser: cells[kasser], vide: !!cells[vide], entry: cells[entry] }));
 }
 
+function pageLink(page) {
+	return `<a class="kasser-page" href="${dictionary.dataset.scan}&amp;query=${page}" target="_blank">${page}</a>`;
+}
+
 function rows(entries) {
 	// Like the printed page, name a column only where it begins.
 	return entries.map((e, i) => {
-		const kasser = i > 0 && entries[i - 1].kasser === e.kasser ? "" : e.kasser;
+		const kasser = i > 0 && entries[i - 1].kasser === e.kasser ? "" : pageLink(e.kasser);
 		const klass = e.vide ? ' class="vide"' : "";
 		return `<tr${klass}><td>${kasser}</td><td>${render(e.entry, e.kasser)}</td></tr>`;
 	}).join("\n");

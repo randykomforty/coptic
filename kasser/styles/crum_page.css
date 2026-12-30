@@ -11,7 +11,11 @@
 	text-decoration: none;
 }
 
-.crum-page:hover {
+.kasser-page {
+	text-decoration: none;
+}
+
+:is(.crum-page, .kasser-page):hover {
 	text-decoration: underline;
 }
 
