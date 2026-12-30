@@ -28,7 +28,7 @@ function rows(entries) {
 	return entries.map((e, i) => {
 		const kasser = i > 0 && entries[i - 1].kasser === e.kasser ? "" : e.kasser;
 		const klass = e.vide ? ' class="vide"' : "";
-		return `<tr${klass}><td>${kasser}</td><td>${render(e.entry)}</td></tr>`;
+		return `<tr${klass}><td>${kasser}</td><td>${render(e.entry, e.kasser)}</td></tr>`;
 	}).join("\n");
 }
 
